@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>까망이의 청바지 고민</title>
+<meta name="description" content="인터넷 쇼핑 중 마음에 쏙 드는 청바지를 발견한 까망이! 줄자로 허리를 재 보고, 노트북 마우스를 움직여 보세요. 3D 인터랙티브 장면 (three.js)">
+<meta name="theme-color" content="#f3e6d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="처음 배우는 내일">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="까망이의 청바지 고민 🐰📏">
+<meta property="og:description" content="줄자를 당겨 허리를 재 보고, 노트북 화면을 눌러 청바지 사이즈를 골라 보세요. 까망이와 함께하는 3D 체험!">
+<meta property="og:url" content="https://vestito9011-svg.github.io/kkamangi-jeans/">
+<meta property="og:image" content="https://vestito9011-svg.github.io/kkamangi-jeans/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="줄자로 허리를 재는 까망이와 노트북이 있는 3D 방">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="까망이의 청바지 고민 🐰📏">
+<meta name="twitter:description" content="줄자를 당겨 허리를 재 보고, 노트북 화면을 눌러 청바지 사이즈를 골라 보세요.">
+<meta name="twitter:image" content="https://vestito9011-svg.github.io/kkamangi-jeans/og-image.jpg">
+<link rel="canonical" href="https://vestito9011-svg.github.io/kkamangi-jeans/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.jpg">
+<style>
+@font-face { font-family:"Jua"; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/jua-subset.woff2) format("woff2"); }
+</style>
+<style>
+  :root { --y:#FFD60A; --ink:#2b2420; --pink:#ff7aa0; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#f3e6d8; font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif; color:var(--ink); -webkit-user-select:none; user-select:none; }
+  #app, #app canvas { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  .panel { position:fixed; background:rgba(255,251,242,0.92); border:3px solid var(--ink); border-radius:18px; box-shadow:0 6px 0 rgba(43,36,32,0.18); }
+  #title { left:16px; top:14px; padding:10px 18px 12px; max-width:min(440px, calc(100vw - 32px)); }
+  #title h1 { margin:0; font-family:"Jua","Malgun Gothic",sans-serif; font-weight:400; font-size:32px; line-height:1.15; }
+  #title h1 mark { background:linear-gradient(transparent 55%, var(--y) 55%); color:inherit; padding:0 2px; }
+  #title p { margin:6px 0 0; font-size:13.5px; color:#6b5d55; }
+  #help { left:16px; bottom:16px; padding:10px 14px; font-size:13px; line-height:1.65; max-width:min(400px, calc(100vw - 32px)); }
+  #help b { background:var(--y); padding:0 4px; border-radius:4px; }
+  #help .x { position:absolute; right:8px; top:4px; border:0; background:none; font-size:16px; cursor:pointer; }
+  #meter { right:16px; top:14px; width:270px; padding:12px 14px; }
+  #meter .lab { font-size:13px; color:#6b5d55; font-weight:700; }
+  #meter .big { font-family:"Jua","Malgun Gothic",sans-serif; font-size:48px; line-height:1; margin:2px 0 4px; }
+  #meter .big small { font-size:22px; margin-left:4px; }
+  input[type=range] { width:100%; accent-color:#e0b800; height:26px; }
+  .row { display:flex; gap:6px; margin:6px 0 2px; }
+  .row button { flex:1; border:2px solid var(--ink); background:#fff; border-radius:10px; padding:6px 0; font-weight:800; font-size:14px; cursor:pointer; font-family:inherit; }
+  .row button.on { background:var(--ink); color:var(--y); }
+  .row button small { display:block; font-weight:600; font-size:10.5px; opacity:.75; }
+  .fit { display:inline-block; margin-top:8px; padding:6px 14px; border-radius:999px; font-family:"Jua","Malgun Gothic",sans-serif; font-size:24px; border:2.5px solid var(--ink); }
+  .fit.fit { background:#c9f2d3; } .fit.tight { background:#ffd0da; } .fit.loose { background:#d4e9ff; }
+  #fitSub { font-size:12.5px; color:#6b5d55; margin-top:4px; }
+  #screenInfo { font-size:12px; color:#6b5d55; margin-top:8px; border-top:1px dashed #cdbfb3; padding-top:6px; }
+  #views { position:fixed; z-index:5; right:16px; bottom:16px; display:flex; gap:8px; }
+  #views button { border:3px solid var(--ink); background:#fff; border-radius:14px; padding:9px 14px; font-weight:800; font-size:14px; cursor:pointer; box-shadow:0 4px 0 rgba(43,36,32,.18); font-family:inherit; }
+  #views button:hover { background:var(--y); }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; font-family:"Jua",sans-serif; font-size:26px; background:#f3e6d8; z-index:10; transition:opacity .4s; }
+  #loading .lbox { text-align:center; } #loading .spin { width:46px; height:46px; margin:0 auto 14px; border:5px solid rgba(43,36,32,.15); border-top-color:var(--ink); border-right-color:var(--y); border-radius:50%; animation:kkspin .9s linear infinite; }
+  @keyframes kkspin { to { transform:rotate(360deg); } }
+  body.ready #loading { opacity:0; pointer-events:none; visibility:hidden; transition:opacity .4s, visibility 0s .4s; }
+  #fallback[hidden], #notice[hidden] { display:none !important; }
+  #fallback { position:fixed; inset:0; z-index:50; background:#f3e6d8; display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto; }
+  #fallback .fbox { max-width:560px; background:rgba(255,251,242,.96); border:3px solid var(--ink); border-radius:18px; padding:16px 18px; box-shadow:0 6px 0 rgba(43,36,32,.18); font-size:15px; line-height:1.6; }
+  #fallback img { width:100%; height:auto; border-radius:10px; display:block; border:2px solid var(--ink); }
+  #fallback h2 { font-family:"Jua","Malgun Gothic",sans-serif; font-weight:400; font-size:26px; margin:12px 0 4px; } #fallback p { margin:4px 0 6px; } #fallback ul { margin:6px 0 12px; padding-left:20px; font-size:14px; }
+  #fallback button, #notice button { border:3px solid var(--ink); background:var(--y); border-radius:12px; padding:8px 14px; font-weight:800; font-size:14px; font-family:inherit; cursor:pointer; margin-right:6px; color:var(--ink); }
+  #notice { position:fixed; left:50%; top:calc(env(safe-area-inset-top,0px) + 70px); transform:translateX(-50%); z-index:40; background:rgba(255,251,242,.96); border:3px solid var(--ink); border-radius:14px; padding:10px 14px; font-size:14px; max-width:88vw; text-align:center; }
+  button, input[type=range] { -webkit-tap-highlight-color:transparent; touch-action:manipulation; } #app canvas { -webkit-tap-highlight-color:transparent; }
+  body.grabbing, body.grabbing canvas { cursor:grabbing !important; }
+  #demoCursor { display:none; position:fixed; z-index:20; width:30px; height:30px; pointer-events:none; transform:translate(-3px,-2px); }
+  body.demo #demoCursor { display:block; }
+  .mtop { display:block; } .help-m { display:none; }
+  @media (max-width: 760px) {
+    #title { left:10px; top:calc(env(safe-area-inset-top,0px) + 10px); padding:6px 12px 8px; border-width:2.5px; border-radius:14px; } #title h1 { font-size:21px; } #title p { display:none; }
+    #help { font-size:11.5px; line-height:1.5; bottom:auto; top:calc(env(safe-area-inset-top,0px) + 58px); left:10px; right:10px; max-width:none; padding:8px 30px 8px 10px; border-width:2.5px; border-radius:14px; }
+    #help .desk { display:none; } #help .help-m { display:inline; } #help .x { right:4px; top:2px; font-size:20px; width:30px; height:30px; }
+    #meter { left:10px; right:10px; top:auto; bottom:calc(env(safe-area-inset-bottom,0px) + 58px); width:auto; padding:8px 12px 8px; border-width:2.5px; border-radius:14px; }
+    #meter .mtop { display:flex; align-items:center; justify-content:space-between; gap:8px; } #meter .mright { text-align:right; }
+    #meter .big { font-size:34px; margin:0; } #meter .big small { font-size:16px; }
+    .fit { font-size:18px; margin-top:0; padding:4px 12px; } #fitSub { font-size:11.5px; margin-top:2px; }
+    #meter .lab { font-size:12px; } input[type=range] { height:30px; margin:2px 0; }
+    .row { margin:4px 0 0; } .row button { padding:5px 0; font-size:14px; } .row button small { font-size:10px; }
+    #screenInfo { display:none; }
+    #views { left:10px; right:10px; bottom:calc(env(safe-area-inset-bottom,0px) + 10px); gap:6px; } #views button { flex:1; padding:9px 2px; font-size:12.5px; border-width:2.5px; border-radius:12px; white-space:nowrap; }
+  }
+  @media (max-width: 360px) { #title h1 { font-size:18px; } #views button { font-size:11.5px; } }
+  @media (max-height: 520px) and (orientation: landscape) {
+    #title p, #help { display:none !important; } #title h1 { font-size:20px; } #title { padding:4px 12px 6px; top:8px; left:8px; }
+    #meter { width:230px; right:8px; top:8px; padding:6px 10px; } #meter .big { font-size:30px; } #screenInfo, #fitSub { display:none; } .row button { padding:3px 0; }
+    #views { right:8px; bottom:8px; } #views button { padding:6px 10px; font-size:12px; }
+  }
+</style>
+<script>
+(function () {
+  var d = document;
+  function show(id, on) { var e = d.getElementById(id); if (e) e.hidden = !on; }
+  window.__kkFail = function () { var l = d.getElementById('loading'); if (l) l.style.display = 'none'; show('fallback', true); };
+  window.__kkNotice = function (msg, btn) { var t = d.getElementById('noticeText'); if (t) t.textContent = msg || ''; show('notice', !!msg); show('noticeBtn', !!btn); };
+  window.addEventListener('error', function (e) { if (d.body && d.body.classList.contains('ready')) return; if (e.target && e.target !== window && e.target.tagName !== 'SCRIPT') return; window.__kkFail(); }, true);
+  window.addEventListener('unhandledrejection', function () { if (d.body && !d.body.classList.contains('ready')) window.__kkFail(); });
+  d.addEventListener('DOMContentLoaded', function () {
+    var r = function () { location.reload(); };
+    var a = d.getElementById('fbReload'), b = d.getElementById('noticeBtn'), c = d.getElementById('fbCopy');
+    if (a) a.onclick = r; if (b) b.onclick = r;
+    if (c) c.onclick = function () { var u = location.href.split('#')[0]; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { c.textContent = '✅ 복사됨'; }, function () { prompt('링크를 복사해 주세요', u); }); else prompt('링크를 복사해 주세요', u); };
+    var hp = d.getElementById('help'), cvEl = d.getElementById('app');
+    if (hp && cvEl && window.matchMedia && window.matchMedia('(max-width: 760px)').matches) cvEl.addEventListener('pointerdown', function () { setTimeout(function () { hp.style.display = 'none'; }, 1800); }, { once: true });
+    setTimeout(function () { if (!d.body.classList.contains('ready')) { var l = d.querySelector('#loading .lbox div:last-child'); if (l) l.textContent = '조금 오래 걸리고 있어요… 잠시만 기다려 주세요 🐰'; } }, 8000);
+  });
+})();
+</script>
+</head>
+<body>
+<div id="app"></div>
+<noscript><div id="nojs" style="position:fixed;inset:0;z-index:50;background:#f3e6d8;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:18px/1.6 sans-serif">이 페이지를 보려면 브라우저에서 JavaScript를 켜 주세요. 🐰</div></noscript>
+<div id="loading" role="status" aria-live="polite"><div class="lbox"><div class="spin"></div><div>까망이 방을 꾸미는 중… 🐰</div></div></div>
+<div id="fallback" hidden><div class="fbox">
+  <img src="og-image.jpg" alt="까망이의 청바지 고민 미리보기" width="600" height="315">
+  <h2>3D 화면을 열 수 없어요 😢</h2>
+  <p>이 브라우저에서는 3D 그래픽(WebGL)을 사용할 수 없거나, 화면을 불러오다 문제가 생겼어요.</p>
+  <ul>
+    <li>인스타그램·유튜브 앱 안이라면 오른쪽 위 <b>⋯ 메뉴</b>에서 <b>'외부 브라우저로 열기'</b>(또는 Chrome·Safari에서 열기)를 눌러 주세요.</li>
+    <li>Chrome, Safari, Edge, Firefox 최신 버전에서 가장 잘 열려요.</li>
+    <li>절전 모드나 하드웨어 가속이 꺼져 있다면 켜 보세요.</li>
+  </ul>
+  <button id="fbReload" type="button">🔄 다시 시도</button> <button id="fbCopy" type="button">🔗 링크 복사</button>
+</div></div>
+<div id="notice" hidden><span id="noticeText"></span> <button id="noticeBtn" type="button" hidden>새로고침</button></div>
+<div id="title" class="panel"><h1><mark>까망이의</mark> 청바지 고민</h1><p>인터넷 쇼핑 중 마음에 쏙 드는 청바지 발견! 그런데… 나한테 맞을까? 🤔</p></div>
+<div id="help" class="panel"><button class="x" onclick="this.parentElement.style.display='none'" aria-label="닫기">✕</button>
+  <span class="help-m">📏 <b>노란 줄자</b>를 손가락으로 당겨 보세요 · 💻 <b>노트북 화면</b>을 톡 눌러 보세요 · 🔄 빈 곳을 끌면 회전, 두 손가락으로 확대·축소</span>
+  <span class="desk">📏 <b>노란 줄자 케이스</b>를 잡고 바깥으로 당기면 허리가 조여지고, 안으로 밀면 느슨해져요.<br>
+  🖱️ 책상 위 <b>마우스 패드</b>에서 움직이면 노트북 커서가 따라가고, 클릭하면 화면이 바뀌어요. 노트북 화면을 직접 클릭해도 돼요.<br>
+  🔄 빈 곳을 드래그하면 시점 회전 · 휠/두 손가락으로 확대·축소</span>
+</div>
+<div id="meter" class="panel">
+  <div class="mtop"><div class="mleft"><div class="lab">📏 까망이 허리 (줄자)</div>
+  <div class="big"><span id="waistVal">80</span><small>cm</small></div></div>
+  <div class="mright"><div id="fitBadge" class="fit tight">조금 끼어요</div>
+  <div id="fitSub"></div></div></div>
+  <input id="waistSlider" type="range" min="60" max="110" step="0.5" value="80" aria-label="허리 둘레 조절">
+  <div class="lab" style="margin-top:6px">👖 청바지 사이즈 · <span id="jeansVal">M · 허리 76cm</span></div>
+  <div class="row">
+    <button data-size="0">S<small>70</small></button><button data-size="1">M<small>76</small></button><button data-size="2">L<small>82</small></button><button data-size="3">XL<small>88</small></button>
+  </div>
+  <div id="screenInfo">💻 노트북 화면: <span id="screenName">상품 목록</span></div>
+</div>
+<div id="views"><button data-view="all">🏠 전체 보기</button><button data-view="tape">📏 줄자 가까이</button><button data-view="laptop">💻 노트북 가까이</button></div>
+<svg id="demoCursor" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15.5 L11.5 23 L15 21.5 L11.5 14 L18 14 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<script defer src="assets/kkamangi.js?v=8e2a61b8"></script>
+</body>
+</html>

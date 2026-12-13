@@ -1,0 +1,1 @@
+{ "name": "kkamangi-jeans", "version": "1.0.0", "private": true, "scripts": { "build": "node build-site.js" }, "dependencies": { "esbuild": "^0.24.2", "three": "0.170.0" } }
